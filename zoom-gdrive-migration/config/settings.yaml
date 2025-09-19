@@ -1,0 +1,46 @@
+migration:
+  recording_age_days: 19
+  deletion_delay_minutes: 60
+  max_file_size_gb: 5
+  retry_attempts: 3
+  retry_delay_minutes: 5
+  batch_size: 10
+  max_concurrent_downloads: 3
+
+google_drive:
+  parent_folder_name: "Zoom Recordings"
+  folder_name_pattern: "{topic} - {start_time} - {meeting_id}"
+  file_name_pattern: "{topic} - {start_time} - {file_type} - {meeting_id}"
+  
+zoom:
+  api_timeout_seconds: 30
+  download_timeout_seconds: 3600
+  enable_public_access_temporarily: true
+
+rclone:
+  config_file: "~/.config/rclone/rclone.conf"
+  transfer_timeout_seconds: 7200
+  retry_attempts: 3
+  bandwidth_limit: "0"  # 0 means no limit
+  check_first: true
+  copy_links: true
+
+notifications:
+  slack_enabled: true
+  email_enabled: false
+  notify_on_success: false
+  notify_on_failure: true
+  notify_on_start: true
+  notify_daily_summary: true
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  max_file_size_mb: 100
+  backup_count: 7
+  console_output: true
+  
+database:
+  connection_pool_size: 5
+  max_overflow: 10
+  pool_timeout: 30

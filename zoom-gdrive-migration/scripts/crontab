@@ -1,0 +1,8 @@
+# Daily run at midnight UTC
+0 0 * * * /opt/zoom-gdrive-migration/scripts/run_migration.sh
+
+# Weekly cleanup of old temp files (Sundays at 2 AM)
+0 2 * * 0 /opt/zoom-gdrive-migration/scripts/cleanup.sh
+
+# Monthly storage check (1st of each month at 6 AM)
+0 6 1 * * /opt/zoom-gdrive-migration/scripts/storage_check.sh

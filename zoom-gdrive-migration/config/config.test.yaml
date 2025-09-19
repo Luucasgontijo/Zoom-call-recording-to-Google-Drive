@@ -1,0 +1,54 @@
+# Test configuration for safe local testing
+# This configuration ensures no destructive operations are performed
+
+migration:
+  # Only process recordings from the last 1 day for testing
+  days_to_process: 1
+  # Small batch size for testing
+  batch_size: 3
+  # Limit concurrent downloads during testing
+  max_concurrent_downloads: 1
+  # Small file size limit for testing
+  max_file_size_gb: 1
+  # Disable automatic deletion during testing
+  delete_after_hours: 999999
+
+gdrive:
+  # Use a test folder to avoid mixing with production data
+  base_folder: "Zoom Recordings TEST"
+  # Simple folder structure for testing
+  folder_structure: "date"
+
+transfer:
+  # Use local temp directory
+  temp_path: "./temp"
+  # Conservative settings for testing
+  max_concurrent: 1
+  max_file_size_gb: 1
+
+notifications:
+  # Disable notifications during testing to avoid spam
+  enabled: false
+  slack:
+    enabled: false
+  daily_summary: false
+
+logging:
+  # Verbose logging for testing
+  level: DEBUG
+  # Smaller log files for testing
+  max_file_size_mb: 10
+  backup_count: 3
+
+# Safety settings - these override any other configuration
+safety:
+  # Force dry-run mode for all operations
+  force_dry_run: true
+  # Disable all file deletions
+  disable_deletions: true
+  # Disable file downloads
+  disable_downloads: true
+  # Disable file uploads
+  disable_uploads: true
+  # Only test API connectivity
+  api_test_only: true
