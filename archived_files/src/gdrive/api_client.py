@@ -2,7 +2,7 @@
 
 import logging
 import os
-import pickle
+import json
 from pathlib import Path
 from typing import Dict, List, Optional, Any, Tuple
 
@@ -45,8 +45,7 @@ class GoogleDriveAuthenticator:
         # Load existing token
         if self.token_file.exists():
             try:
-                with open(self.token_file, 'rb') as token:
-                    self.credentials = pickle.load(token)
+                self.credentials = Credentials.from_authorized_user_file(str(self.token_file), SCOPES)
                 logger.debug("Loaded existing Google Drive credentials")
             except Exception as e:
                 logger.warning(f"Failed to load existing credentials: {e}")
@@ -72,8 +71,8 @@ class GoogleDriveAuthenticator:
             # Save the credentials for next run
             try:
                 self.token_file.parent.mkdir(parents=True, exist_ok=True)
-                with open(self.token_file, 'wb') as token:
-                    pickle.dump(self.credentials, token)
+                with open(self.token_file, 'w') as token:
+                    token.write(self.credentials.to_json())
                 logger.debug("Saved Google Drive credentials")
             except Exception as e:
                 logger.warning(f"Failed to save credentials: {e}")

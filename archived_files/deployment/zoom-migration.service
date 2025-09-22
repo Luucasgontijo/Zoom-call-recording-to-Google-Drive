@@ -1,0 +1,33 @@
+[Unit]
+Description=Zoom to Google Drive Migration Service
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/Zoom-call-recording-to-Google-Drive
+Environment=PATH=/home/ubuntu/Zoom-call-recording-to-Google-Drive/zoom_migration_env/bin
+ExecStart=/home/ubuntu/Zoom-call-recording-to-Google-Drive/zoom_migration_env/bin/python src/main.py
+StandardOutput=append:/home/ubuntu/Zoom-call-recording-to-Google-Drive/logs/migration.log
+StandardError=append:/home/ubuntu/Zoom-call-recording-to-Google-Drive/logs/migration.log
+TimeoutStartSec=3600
+TimeoutStopSec=300
+
+# Restart policy
+Restart=on-failure
+RestartSec=300
+
+# Security settings
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/home/ubuntu/Zoom-call-recording-to-Google-Drive
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target

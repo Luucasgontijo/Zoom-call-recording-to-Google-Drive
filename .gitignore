@@ -1,0 +1,76 @@
+# macOS system files
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+env/
+
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# VSCode settings
+.vscode/
+
+# Log files
+*.log
+
+# Zoom recordings (example pattern)
+*.zoom
+
+# Google Drive temporary files
+*.gsheet
+*.gdoc
+*.gslides
+
+# macOS system files
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+env/
+
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+.env.*
+config/.env.*
+
+# Credenciais sensíveis
+config/service-account-key.json
+config/google_drive_credentials.json
+
+# Mas permitir arquivos de exemplo
+!*.example
+!.env.example
+!config/*.example
+
+# VSCode settings
+.vscode/
+
+# Log files
+*.log
+
+# Zoom recordings (example pattern)
+*.zoom
+
+# Google Drive temporary files
+*.gsheet
+*.gdoc
+*.gslides
+
+# Backup files
+*~
+*.bak

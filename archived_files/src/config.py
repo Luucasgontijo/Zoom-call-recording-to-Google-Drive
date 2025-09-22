@@ -6,7 +6,8 @@ from typing import Any, Dict, Optional
 
 import yaml
 from dotenv import load_dotenv
-from pydantic import BaseSettings, Field
+from pydantic_settings import BaseSettings
+from pydantic import Field
 
 
 class MigrationSettings(BaseSettings):
@@ -133,14 +134,20 @@ class Config:
     
     @property
     def google_drive_credentials_file(self) -> Path:
-        """Get Google Drive credentials file path."""
-        path = os.getenv('GOOGLE_DRIVE_CREDENTIALS_FILE', 'config/credentials.json')
+        """Get Google Drive OAuth credentials file path."""
+        # Try OAuth credentials first, fall back to service account
+        oauth_path = os.getenv('GOOGLE_DRIVE_OAUTH_CREDENTIALS_FILE')
+        service_path = os.getenv('GOOGLE_DRIVE_CREDENTIALS_FILE', 'config/credentials.json')
+        
+        path = oauth_path or service_path
         return Path(path) if path.startswith('/') else self.config_dir.parent / path
     
     @property
     def google_drive_token_file(self) -> Path:
         """Get Google Drive token file path."""
-        path = os.getenv('GOOGLE_DRIVE_TOKEN_FILE', 'config/token.json')
+        # Use drive_token.json for OAuth tokens, token.json for legacy
+        default_token = 'config/drive_token.json' if os.getenv('GOOGLE_DRIVE_OAUTH_CREDENTIALS_FILE') else 'config/token.json'
+        path = os.getenv('GOOGLE_DRIVE_TOKEN_FILE', default_token)
         return Path(path) if path.startswith('/') else self.config_dir.parent / path
     
     @property
